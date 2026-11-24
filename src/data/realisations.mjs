@@ -18,6 +18,7 @@
 // - video : lien public vers le témoignage vidéo (Instagram, YouTube)
 // - statut : 'livre' (seuls les systèmes livrés sont affichés)
 // - resultat_carte : ce que le système a changé pour cette entreprise, en une phrase, sans nom du client.
+//   Chiffres sourcés (2026-11-24) : 94 clients = mise en service Karyann du 2026-08-04 ; 3 à 5 min, 24/7 = réglage du système Arbour.
 //   Affiché sur toutes les cartes (non identifiant). Seulement des faits vérifiés : aucun chiffre inventé.
 // - avis : nom de l'auteur de l'avis Google lié à ce système (src/data/avis.mjs). Pas affiché dans les cartes.
 //
@@ -98,8 +99,8 @@ export const REALISATIONS = [
     court_en: 'Each client gets their follow-up at the right time, replies are handled.',
     lien: '/secteurs/conseillers-financiers/',
     statut: 'livre',
-    resultat_carte: 'Ses clients suivis automatiquement par texto, sans écrire un seul message.',
-    resultat_carte_en: 'Her clients followed up automatically by text, without writing a single message.',
+    resultat_carte: 'Ses 94 clients suivis automatiquement par texto, sans écrire un seul message.',
+    resultat_carte_en: 'Her 94 clients followed up automatically by text, without writing a single message.',
     ...vide,
     client: 'Karyann Turcotte',
     photo: '/clients/karyann-turcotte.webp',
@@ -119,7 +120,7 @@ export const REALISATIONS = [
     court_en: 'A reply within minutes, with times based on real availability.',
     lien: '/secteurs/centres-de-tutorat/',
     statut: 'livre',
-    resultat_carte: 'Chaque parent reçoit une réponse en quelques minutes, avec de vraies plages libres.',
+    resultat_carte: 'Chaque parent reçoit une réponse en 3 à 5 minutes, même le soir, avec de vraies plages libres.',
     resultat_carte_en: 'Every parent gets a reply within minutes, with real open time slots.',
     ...vide,
     client: 'Arbour Aide Académique',
