@@ -121,7 +121,7 @@ export const REALISATIONS = [
     lien: '/secteurs/centres-de-tutorat/',
     statut: 'livre',
     resultat_carte: 'Chaque parent reçoit une réponse en 3 à 5 minutes, même le soir, avec de vraies plages libres.',
-    resultat_carte_en: 'Every parent gets a reply within minutes, with real open time slots.',
+    resultat_carte_en: 'Every parent gets a reply in 3 to 5 minutes, even in the evening, with real open time slots.',
     ...vide,
     client: 'Arbour Aide Académique',
     logo: '/clients/arbour.webp',
