@@ -79,6 +79,8 @@ const DUREE = VSL_DUREE;
         if (pct >= seuil && video.currentTime > 0 && !envoyes.has(nom)) {
           envoyes.add(nom);
           (window as any).fourniaEvent?.(nom, { page: location.pathname, video: 'vsl-accompagnement' });
+          // Meta : seulement les paliers de 25 % et plus (vsl_debut reste en GA4). Pixel chargé après « oui » au bandeau.
+          if (nom !== 'vsl_debut') (window as any).fbq?.('trackCustom', nom, { video: 'vsl-accompagnement' });
         }
       }
     });

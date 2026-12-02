@@ -56,7 +56,9 @@ const LOOM_URL = '';
   <script>
     // Compte la réservation (une fois par visite). fourniaEvent n'envoie rien sans consentement.
     const envoyer = () => { try { if (sessionStorage.getItem('fournia-rdv-compte')) return; sessionStorage.setItem('fournia-rdv-compte', '1'); } catch (e) {}
-      (window as any).fourniaEvent?.('reservation_confirmee', { page: location.pathname }); };
+      (window as any).fourniaEvent?.('reservation_confirmee', { page: location.pathname });
+      // Meta : événement standard Schedule (rendez-vous réservé). Même verrou de session que ci-dessus.
+      (window as any).fbq?.('track', 'Schedule', { content_name: 'diagnostic', page: location.pathname }); };
     if (document.readyState === 'complete') setTimeout(envoyer, 300); else window.addEventListener('load', () => setTimeout(envoyer, 300));
   </script>
 </Base>
