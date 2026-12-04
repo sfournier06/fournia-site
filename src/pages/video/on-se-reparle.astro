@@ -1,0 +1,28 @@
+---
+// Loom court (2026-12-04) pour la personne qui a rempli le formulaire du diagnostic sans réserver.
+// Lien envoyé par la relance automatique de la plateforme. Script : scripts-tournage-2026-11-24.md,
+// section 5, version courte. noindex et hors du plan du site.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Ton diagnostic gratuit | FournIA" description="Une vidéo de moins d'une minute, et le lien pour choisir ton heure." canonical="https://fournia.net/video/on-se-reparle/" minimal>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <main class="video-page">
+    <div class="carte">
+      <h1>Il te reste à choisir ton heure</h1>
+      <p class="lead">Moins d'une minute pour savoir à quoi sert l'appel, puis tu réserves.</p>
+      <video class="lecteur" src="/videos/loom-on-se-reparle.mp4" controls playsinline preload="metadata"></video>
+      <a class="btn btn-primary btn-cta reserver" href="/diagnostic/tu/" data-cta="video-relance">Choisir mon heure <span class="arrow">→</span></a>
+      <p class="note">Diagnostic gratuit de 30 minutes. Dans les 48 heures, tu reçois ton diagnostic écrit, même si on ne travaille jamais ensemble.</p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .video-page { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: 8rem 1rem 4rem; }
+  .carte { width: min(760px, 100%); padding: 2rem; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 .8rem; }
+  .lead { font-size: 1.08rem; line-height: 1.6; color: #eceee7; margin: 0 0 1.4rem; }
+  .lecteur { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #0d0e0c; border: 1px solid var(--line); }
+  .reserver { display: inline-flex; margin-top: 1.4rem; }
+  .note { line-height: 1.6; color: #c9cbc3; margin-top: 1rem; font-size: .95rem; }
+</style>

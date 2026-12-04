@@ -58,6 +58,17 @@ const pixelInit = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n
   }
   // Envoie un événement GA4 seulement si le visiteur a accepté (gtag n'existe qu'après le « oui »).
   window.fourniaEvent=function(nom,params){ if(typeof window.gtag==='function')window.gtag('event',nom,params||{}); };
+  // Événement Meta (2026-12-04) : pixel + serveur (netlify/functions/evenement.mjs) avec le même identifiant,
+  // pour que Meta n'en garde qu'un. Rien ne part sans le « oui » au bandeau. standard=true pour Lead,
+  // InitiateCheckout, Schedule ; sinon événement personnalisé.
+  window.fourniaMeta=function(nom,donnees,standard){
+    if(lire()!=='oui')return;
+    var id=nom+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+    donnees=donnees||{};
+    try{ if(typeof window.fbq==='function')window.fbq(standard?'track':'trackCustom',nom,donnees,{eventID:id}); }catch(e){}
+    try{ fetch('/api/evenement',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({event_name:nom,event_id:id,event_source_url:location.href,custom_data:donnees})}); }catch(e){}
+  };
   // ---- Mesure détaillée (envoyée seulement après le « oui ») ----
   var P=function(){return location.pathname};
   function txt(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80)}
