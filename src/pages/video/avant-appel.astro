@@ -1,0 +1,35 @@
+---
+// Loom avant l'appel (2026-12-04) : lien envoyé dans la confirmation et le rappel de la veille
+// (marketing/publicites/rappels-reservation-diagnostic.md). Script : scripts-tournage-2026-11-24.md, section 5,
+// version complète. Vidéo hébergée sur le site, aucun lecteur tiers. noindex et hors du plan du site.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Avant notre appel | FournIA" description="La vidéo de 2 minutes avant ton diagnostic : comment l'appel va se passer et quoi préparer." canonical="https://fournia.net/video/avant-appel/" minimal>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <main class="video-page">
+    <div class="carte">
+      <h1>Avant notre appel</h1>
+      <p class="lead">Deux minutes pour savoir comment l'appel va se passer, et quoi préparer.</p>
+      <video class="lecteur" src="/videos/loom-avant-appel.mp4" controls playsinline preload="metadata"></video>
+      <h2>À préparer</h2>
+      <ol>
+        <li><strong>Les trois tâches qui t'énervent le plus</strong> dans ta semaine.</li>
+        <li><strong>Qui les fait</strong>, et à peu près combien de temps ça prend.</li>
+        <li><strong>La liste de tes outils</strong> : courriel, calendrier, facturation, CRM si tu en as un.</li>
+      </ol>
+      <p>Si quelqu'un décide avec toi, invite-le à l'appel. Un empêchement ? Change l'heure avec le lien de ton courriel de confirmation.</p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .video-page { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: 8rem 1rem 4rem; }
+  .carte { width: min(760px, 100%); padding: 2rem; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 .8rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .8rem; }
+  .lead { font-size: 1.08rem; line-height: 1.6; color: #eceee7; margin: 0 0 1.4rem; }
+  .lecteur { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #0d0e0c; border: 1px solid var(--line); }
+  p, li { line-height: 1.6; color: #c9cbc3; }
+  ol { padding-left: 1.3rem; display: grid; gap: .6rem; }
+  strong { color: #fff; }
+</style>

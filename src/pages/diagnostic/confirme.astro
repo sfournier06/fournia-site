@@ -10,7 +10,7 @@ import Base from '../../layouts/Base.astro';
 import { PHOTO_SIMON } from '../../data/fondateur.mjs';
 // Le Loom de 2 minutes avant l'appel (script : marketing/publicites/scripts-tournage-2026-11-24.md, section 5).
 // Vide = le bloc vidéo ne s'affiche pas. Coller ici le lien de partage Loom une fois filmé.
-const LOOM_URL = '';
+const LOOM_URL = '/video/avant-appel/';
 ---
 <Base title="Diagnostic réservé | FournIA" description="Ton diagnostic est réservé. Voici comment te préparer pour l'appel." canonical="https://fournia.net/diagnostic/confirme/" minimal>
   <meta slot="head" name="robots" content="noindex, nofollow" />
@@ -58,7 +58,7 @@ const LOOM_URL = '';
     const envoyer = () => { try { if (sessionStorage.getItem('fournia-rdv-compte')) return; sessionStorage.setItem('fournia-rdv-compte', '1'); } catch (e) {}
       (window as any).fourniaEvent?.('reservation_confirmee', { page: location.pathname });
       // Meta : événement standard Schedule (rendez-vous réservé). Même verrou de session que ci-dessus.
-      (window as any).fbq?.('track', 'Schedule', { content_name: 'diagnostic', page: location.pathname }); };
+      (window as any).fourniaMeta?.('Schedule', { content_name: 'diagnostic' }, true); };
     if (document.readyState === 'complete') setTimeout(envoyer, 300); else window.addEventListener('load', () => setTimeout(envoyer, 300));
   </script>
 </Base>
