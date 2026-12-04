@@ -11,16 +11,28 @@ import { VSL_SRC, VSL_APERCU_SRC, VSL_DUREE } from '../data/vsl.mjs';
 // visible (y 144 à 684) et compressée : 6 Ko en 640 px, 14 Ko en 960 px, au lieu de 30 Ko. Dans le haut de page : chargée tout de suite.
 const VIGNETTE_640 = '/images/vsl-vignette-640.webp';
 const VIGNETTE_960 = '/images/vsl-vignette-960.webp';
-const DUREE = VSL_DUREE;
+// Réutilisable (2026-12-04) : sans props = le VSL de la landing ; avec props = une autre vidéo (ex. le Loom avant l'appel
+// sur /diagnostic/confirme/). suivi=false : aucun événement VSL_* (réservés au VSL). compact : titre plus petit.
+const {
+  src = VSL_SRC,
+  apercu = VSL_APERCU_SRC,
+  duree = VSL_DUREE,
+  accroche = 'Sans embaucher',
+  titreHtml = 'Comment gagner <em>5&nbsp;à&nbsp;20&nbsp;h</em> par&nbsp;semaine',
+  titreAria = 'Comment gagner 5 à 20 heures par semaine',
+  suivi = true,
+  compact = false,
+} = Astro.props;
+const DUREE = duree;
 ---
-<div class="vsl-bloc" data-vsl data-src={VSL_SRC} data-apercu={VSL_APERCU_SRC}>
+<div class:list={["vsl-bloc", compact && "vsl-compact"]} data-vsl data-src={src} data-apercu={apercu} data-suivi={suivi ? "oui" : "non"}>
 
   <div class="vsl-cadre">
     <video
       class="vsl-video"
       preload="none"
       playsinline
-      {...(VSL_APERCU_SRC ? { src: VSL_APERCU_SRC, autoplay: true, muted: true, loop: true } : {})}
+      {...(apercu ? { src: apercu, autoplay: true, muted: true, loop: true } : {})}
     >
       <!-- Sous-titres : brancher le fichier VTT quand le VSL final existe.
       <track kind="captions" srclang="fr" label="Français" src="/videos/vsl-accompagnement.vtt" default />
@@ -28,12 +40,12 @@ const DUREE = VSL_DUREE;
     </video>
 
     <div class="vsl-vignette">
-      {!VSL_APERCU_SRC && <img class="vsl-photo" src={VIGNETTE_960} srcset={`${VIGNETTE_640} 640w, ${VIGNETTE_960} 960w`} sizes="(max-width: 560px) 92vw, 820px" alt="" width="960" height="540" loading="eager" fetchpriority="high" decoding="async" />}
+      {!apercu && <img class="vsl-photo" src={VIGNETTE_960} srcset={`${VIGNETTE_640} 640w, ${VIGNETTE_960} 960w`} sizes="(max-width: 560px) 92vw, 820px" alt="" width="960" height="540" loading="eager" fetchpriority="high" decoding="async" />}
       <div class="vsl-voile"></div>
       <!-- Le texte à gauche, le visage dégagé à droite : le regard caméra fait la confiance, rien ne le cache. -->
       <div class="vsl-texte">
-        <p class="vsl-accroche">Sans embaucher</p>
-        <p class="vsl-titre">Comment gagner <em>5&nbsp;à&nbsp;20&nbsp;h</em> par&nbsp;semaine</p>
+        <p class="vsl-accroche">{accroche}</p>
+        <p class="vsl-titre" set:html={titreHtml} />
         <div class="vsl-action">
           <span class="vsl-play" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
@@ -42,7 +54,7 @@ const DUREE = VSL_DUREE;
         </div>
       </div>
       <!-- Toute la vignette est cliquable (une seule cible, lisible par les lecteurs d'écran) -->
-      <button type="button" class="vsl-clic" aria-label={`Lire la vidéo : Comment gagner 5 à 20 heures par semaine (${DUREE})`}></button>
+      <button type="button" class="vsl-clic" aria-label={`Lire la vidéo : ${titreAria} (${DUREE})`}></button>
       <p class="vsl-bientot" role="status" hidden>La vidéo arrive bientôt.</p>
     </div>
   </div>
@@ -73,6 +85,7 @@ const DUREE = VSL_DUREE;
     const paliers: [number, string][] = [[0, 'vsl_debut'], [25, 'VSL_25'], [50, 'VSL_50'], [75, 'VSL_75'], [95, 'VSL_95']];
     const envoyes = new Set<string>();
     video.addEventListener('timeupdate', () => {
+      if (bloc.dataset.suivi !== 'oui') return;
       if (!src || !video.currentSrc.includes(src) || !video.duration) return;
       const pct = (video.currentTime / video.duration) * 100;
       for (const [seuil, nom] of paliers) {
@@ -88,7 +101,11 @@ const DUREE = VSL_DUREE;
 </script>
 
 <style>
+  /* La police du titre vient avec le lecteur : il s'affiche pareil sur toutes les pages (landing, confirmation). */
+  @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/anton-latin.woff2') format('woff2'); }
   .vsl-bloc { width: 100%; }
+  .vsl-compact .vsl-titre { font-size: clamp(1.35rem, 4.2vw, 2.2rem); }
+  .vsl-compact .vsl-texte { max-width: 58%; }
   .vsl-etiquette { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 600; color: var(--lime); margin: 0 0 .9rem; letter-spacing: .01em; }
   .vsl-etiquette svg { width: .8rem; height: .8rem; }
 
