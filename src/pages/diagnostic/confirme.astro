@@ -53,7 +53,15 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
 
   <script>
     // Compte la réservation (une fois par visite). fourniaEvent n'envoie rien sans consentement.
-    const envoyer = () => { try { if (sessionStorage.getItem('fournia-rdv-compte')) return; sessionStorage.setItem('fournia-rdv-compte', '1'); } catch (e) {}
+    // 2026-12-07 : on compte seulement une vraie réservation, c'est-à-dire une arrivée ici dans les 3 h qui suivent un clic
+    // « Réserver » sur le site (marque posée par Diagnostic.astro). Une simple visite, un rechargement ou un lien partagé
+    // ne compte plus (sinon Meta reçoit de faux rendez-vous). La marque est effacée après usage : un seul compte par réservation.
+    const envoyer = () => {
+      try {
+        const t = Number(localStorage.getItem('fournia-reservation-amorcee') || 0);
+        if (!t || Date.now() - t > 3 * 3600 * 1000) return;
+        localStorage.removeItem('fournia-reservation-amorcee');
+      } catch (e) { return; }
       (window as any).fourniaEvent?.('reservation_confirmee', { page: location.pathname });
       // Meta : événement standard Schedule (rendez-vous réservé). Même verrou de session que ci-dessus.
       (window as any).fourniaMeta?.('Schedule', { content_name: 'diagnostic' }, true); };
