@@ -1,7 +1,7 @@
 ---
 title: "How do you comply with Law 25 when using AI in a Quebec business?"
-seoTitle: "Law 25 and AI: how to comply in Quebec"
-description: "Law 25 does not block AI. Here are 4 concrete steps to take before connecting an AI tool to your customers' data in Quebec."
+seoTitle: "Law 25 compliance and AI automation in Quebec"
+description: "Law 25 compliance for AI automation in Quebec: 4 concrete steps to take before connecting an AI tool to your customers' personal information."
 fr: "loi-25-ia-entreprise-quebec-conformite-2026"
 pubDate: 2026-07-09
 updatedDate: 2026-07-09

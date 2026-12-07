@@ -1,5 +1,6 @@
 ---
 title: "Subventions pour l'IA au Québec en 2026 : qu'est-ce qui existe pour les PME ?"
+seoTitle: "Subventions IA au Québec en 2026 : les aides pour PME"
 description: "IRIA (DEC), ESSOR (Investissement Québec) et aide à la formation de Services Québec : ce qui existe en 2026 pour financer un projet IA en PME au Québec."
 slug: "subventions-ia-pme-quebec-2026"
 pubDate: 2026-11-23

@@ -42,7 +42,7 @@ Quatre étapes s'automatisent bien parce qu'elles suivent toujours la même logi
 3. **La liste de production.** Une fois la soumission acceptée, les recettes sont multipliées par le nombre de convives pour donner les quantités à préparer, poste par poste.
 4. **La liste d'achats consolidée.** Les ingrédients de tous les événements de la semaine sont additionnés, puis regroupés par fournisseur. Le bon de commande attend l'approbation avant de partir.
 
-Le principe de priorisation est le même que pour toute PME : commencer par les tâches répétitives, à fort volume et à données prévisibles. L'article sur [les tâches à automatiser en premier](/blog/taches-automatiser-premier-ia-pme-quebec-2026) détaille ce filtre.
+Le principe de priorisation est le même que pour toute PME : commencer par les tâches répétitives, à fort volume et à données prévisibles. L'article sur [les tâches à automatiser en premier](/blog/taches-automatiser-premier-ia-pme-quebec-2026/) détaille ce filtre.
 
 ## Qu'est-ce qui doit rester entre les mains d'une personne ?
 
@@ -65,7 +65,7 @@ Un modèle de langage est efficace pour lire un texte désordonné et en extrair
 | Regrouper par fournisseur | Règles fixes | La logique est stable |
 | Valider allergènes et envoi | Une personne | La responsabilité ne se délègue pas |
 
-Cette séparation a un effet pratique : quand un prix change, il suffit de modifier la grille. Les calculs restent vérifiables ligne par ligne. Un outil d'orchestration comme n8n relie les étapes entre elles ; l'article [n8n, c'est quoi ?](/blog/n8n-cest-quoi-automatisation-pme-quebec-2026) explique son fonctionnement.
+Cette séparation a un effet pratique : quand un prix change, il suffit de modifier la grille. Les calculs restent vérifiables ligne par ligne. Un outil d'orchestration comme n8n relie les étapes entre elles ; l'article [n8n, c'est quoi ?](/blog/n8n-cest-quoi-automatisation-pme-quebec-2026/) explique son fonctionnement.
 
 ## Que change la Loi 25 pour un traiteur qui automatise ?
 
@@ -73,7 +73,7 @@ La Loi 25 s'applique dès qu'une automatisation traite le nom, les coordonnées 
 
 Le cas des allergies demande une attention particulière. Une allergie ou une restriction alimentaire déclarée par un client peut révéler un état de santé, ce qui en fait un renseignement sensible. La bonne pratique consiste à n'envoyer à une API d'IA que ce qui est nécessaire pour structurer la demande, et à garder les données nominatives dans les systèmes du traiteur.
 
-L'hébergement compte aussi. La [documentation de n8n](https://docs.n8n.io/hosting/) indique qu'on peut l'auto-héberger sur sa propre infrastructure, sur place ou dans un nuage privé. Cette option aide à garder le contrôle sur l'endroit où transitent les données, mais elle ne règle pas la conformité à elle seule : le registre, l'évaluation et les ententes restent nécessaires. Le guide sur [la Loi 25 et l'IA en entreprise](/blog/loi-25-ia-entreprise-quebec-conformite-2026) couvre les étapes en détail.
+L'hébergement compte aussi. La [documentation de n8n](https://docs.n8n.io/hosting/) indique qu'on peut l'auto-héberger sur sa propre infrastructure, sur place ou dans un nuage privé. Cette option aide à garder le contrôle sur l'endroit où transitent les données, mais elle ne règle pas la conformité à elle seule : le registre, l'évaluation et les ententes restent nécessaires. Le guide sur [la Loi 25 et l'IA en entreprise](/blog/loi-25-ia-entreprise-quebec-conformite-2026/) couvre les étapes en détail.
 
 ## Par quoi un traiteur devrait-il commencer ?
 

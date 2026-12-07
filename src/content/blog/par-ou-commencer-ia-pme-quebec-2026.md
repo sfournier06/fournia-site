@@ -55,7 +55,7 @@ L'erreur la plus fréquente est de vouloir transformer toute l'entreprise d'un c
 
 Commencer petit inverse le risque. Vous validez une seule tâche, à faible coût, avec un outil que vous pouvez essayer dès aujourd'hui. Le test révèle vite si le gain est réel, et combien d'heures il sauve. C'est seulement après cette preuve qu'on investit dans l'automatisation ou le sur-mesure.
 
-Cette logique est la même que pour le coût: valider avec un outil géré, puis migrer vers du sur-mesure une fois la valeur prouvée. Le détail des fourchettes de prix (build, outils, maintenance, subventions) est dans notre article sur [le coût de l'automatisation IA pour une PME au Québec](/blog/cout-automatisation-ia-pme-quebec-2026).
+Cette logique est la même que pour le coût: valider avec un outil géré, puis migrer vers du sur-mesure une fois la valeur prouvée. Le détail des fourchettes de prix (build, outils, maintenance, subventions) est dans notre article sur [le coût de l'automatisation IA pour une PME au Québec](/blog/cout-automatisation-ia-pme-quebec-2026/).
 
 ## Quel est le parcours en cinq étapes pour démarrer l'IA ?
 

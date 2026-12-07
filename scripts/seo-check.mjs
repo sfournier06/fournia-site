@@ -61,7 +61,7 @@ for (const file of pages) {
   else {
     for (const [lg, h] of [['fr-CA', hl['fr-CA']], ['en-CA', hl['en-CA']]]) if (!routeExists(h)) err(rel, `hreflang ${lg} vers une page qui n'existe pas : ${h}`);
     const soi = rel.startsWith('/en/') ? hl['en-CA'] : hl['fr-CA'];
-    if (soi !== rel) err(rel, `hreflang de la page elle-même incorrect : ${soi}`);
+    if (soi !== rel && !estPrivee) err(rel, `hreflang de la page elle-même incorrect : ${soi}`);
   }
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
   if (/—|–/.test(visible)) warn(rel, 'tiret long ou demi-cadratin dans le texte visible');

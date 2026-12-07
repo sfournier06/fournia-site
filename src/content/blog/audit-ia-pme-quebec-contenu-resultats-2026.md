@@ -33,7 +33,7 @@ Un audit IA est un diagnostic payant et court qui observe comment votre PME trav
 
 Selon [Statistique Canada](https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-fra.htm) (troisième trimestre de 2026), 25,2 % des entreprises canadiennes envisagent d'utiliser l'IA au cours des 12 prochains mois. Cette donnée porte sur l'ensemble du Canada, pas sur le Québec seul. Un audit ciblé permet de savoir si un projet tient la route avant d'engager le budget d'une implantation.
 
-Si vous cherchez par où commencer de façon générale, notre article sur [par où commencer avec l'IA en PME](/blog/par-ou-commencer-ia-pme-quebec-2026) couvre le parcours complet.
+Si vous cherchez par où commencer de façon générale, notre article sur [par où commencer avec l'IA en PME](/blog/par-ou-commencer-ia-pme-quebec-2026/) couvre le parcours complet.
 
 ## Que contient concrètement un audit IA ?
 
@@ -94,13 +94,13 @@ Ajouter un outil d'IA à un processus qui traite des renseignements personnels p
 
 La Commission rappelle aussi, dans ses [principaux changements apportés par la Loi 25](https://www.cai.gouv.qc.ca/protection-renseignements-personnels/sujets-et-domaines-dinteret/principaux-changements-loi-25), que l'EFVP doit être proportionnée à la sensibilité des renseignements, qu'une communication hors Québec n'est permise que si l'évaluation démontre une protection adéquate, et qu'une personne visée par une décision fondée exclusivement sur un traitement automatisé doit en être informée.
 
-Un audit IA ne rend pas une entreprise conforme. Il repère, cas par cas, où ces obligations s'appliquent, pour que la conformité soit prévue dès le départ plutôt qu'ajoutée après le lancement. Le détail est dans notre article sur [la Loi 25 et l'IA en entreprise](/blog/loi-25-ia-entreprise-quebec-conformite-2026).
+Un audit IA ne rend pas une entreprise conforme. Il repère, cas par cas, où ces obligations s'appliquent, pour que la conformité soit prévue dès le départ plutôt qu'ajoutée après le lancement. Le détail est dans notre article sur [la Loi 25 et l'IA en entreprise](/blog/loi-25-ia-entreprise-quebec-conformite-2026/).
 
 ## Le programme IRIA peut-il financer un audit IA ?
 
 L'[Initiative régionale en matière d'intelligence artificielle (IRIA)](https://www.canada.ca/fr/developpement-economique-regions-quebec/financement-services/initiative-regionale-en-matiere-dintelligence-artificielle.html) de Développement économique Canada vise les PME prêtes à adopter des solutions d'IA. Pour une PME, il s'agit d'« une aide financière remboursable pouvant aller jusqu'à 50 % des coûts autorisés ».
 
-Le point clé pour l'audit: « Les coûts sont admissibles à partir de la date de dépôt de la demande. » Un audit payé avant le dépôt n'est donc probablement pas couvert. L'audit sert plutôt à définir le projet qui fera l'objet de la demande. Les détails se valident avec un conseiller de DEC, et notre article sur [les subventions IA pour PME au Québec](/blog/subventions-ia-pme-quebec-2026) fait le tour des options.
+Le point clé pour l'audit: « Les coûts sont admissibles à partir de la date de dépôt de la demande. » Un audit payé avant le dépôt n'est donc probablement pas couvert. L'audit sert plutôt à définir le projet qui fera l'objet de la demande. Les détails se valident avec un conseiller de DEC, et notre article sur [les subventions IA pour PME au Québec](/blog/subventions-ia-pme-quebec-2026/) fait le tour des options.
 
 ## Quand un audit IA est-il inutile ?
 
@@ -110,7 +110,7 @@ L'audit devient utile quand plusieurs tâches se disputent la priorité, quand l
 
 ## Combien coûte un audit IA ?
 
-Les fourchettes du marché québécois sont détaillées dans notre article sur [le coût d'un consultant en IA au Québec](/blog/cout-consultant-ia-quebec-2026). Chez nous, un audit ciblé de PME se situe de 100 $ à 500 $ selon la portée.
+Les fourchettes du marché québécois sont détaillées dans notre article sur [le coût d'un consultant en IA au Québec](/blog/cout-consultant-ia-quebec-2026/). Chez nous, un audit ciblé de PME se situe de 100 $ à 500 $ selon la portée.
 
 ## Par où commencer ?
 

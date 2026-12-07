@@ -1,6 +1,6 @@
 ---
 title: "Comment choisir un bon consultant en IA pour une PME au Québec ?"
-seoTitle: "Choisir un consultant en IA pour une PME au Québec"
+seoTitle: "Consultant IA au Québec : comment choisir pour une PME"
 description: "Guide pour PME québécoises : 5 critères, questions à poser, red flags, subvention IRIA et Loi 25 pour bien choisir un consultant en intelligence artificielle."
 slug: "choisir-consultant-ia-pme-quebec-2026"
 pubDate: 2026-07-14

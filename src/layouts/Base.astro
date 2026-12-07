@@ -129,6 +129,7 @@ import { autreLangue as cheminAutreLangue } from '../data/traductions.mjs';
                 <a href="/en/about/">{L.apropos}</a>
                 <a href="/en/testimonials/">{L.temoignages}</a>
                 {SERVICES_EN.map((sv) => <a href={sv.href}>{sv.label}</a>)}
+                <a href="/en/industries/">Industries</a>
                 <a href="/en/blog/">{L.blog}</a>
                 <a href={cta}>{L.cta}</a>
               </Fragment>
@@ -137,8 +138,9 @@ import { autreLangue as cheminAutreLangue } from '../data/traductions.mjs';
                 <a href="/a-propos/">À propos</a>
                 <a href="/temoignages/">Témoignages</a>
                 {SERVICES.map((sv) => <a href={sv.href}>{sv.label}</a>)}
+                <a href="/secteurs/">Secteurs</a>
                 <a href="/#processus">Processus</a>
-                <a href="/blog">Blogue</a>
+                <a href="/blog/">Blogue</a>
                 <a href={cta}>Réserver un appel</a>
               </Fragment>
             )}

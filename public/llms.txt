@@ -47,3 +47,6 @@ The whole site is also available in English (same pages, same content).
 - [Automation by industry](https://fournia.net/en/industries/)
 - [About FournIA](https://fournia.net/en/about/)
 - [Blog](https://fournia.net/en/blog/) : costs, ROI, tools and Quebec's privacy law (Law 25), in English.
+- [AI grants in Quebec in 2026](https://fournia.net/en/blog/ai-grants-small-business-quebec-2026/) : IRIA (CED), ESSOR (Investissement Québec) and Services Québec training assistance for small businesses.
+- [What is an AI audit for a Quebec small business](https://fournia.net/en/blog/ai-audit-small-business-quebec-2026/) : what an AI audit covers, deliverables, preparation and Law 25.
+- [Connecting CRM, email and Shopify with AI](https://fournia.net/en/blog/connect-crm-email-shopify-ai-quebec-2026/) : native integration, automation platform or API, human approval and Law 25.
