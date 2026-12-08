@@ -203,19 +203,21 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
         </script>
 
         <!-- Étape 3 : sous-titre, ouvrir une boucle -->
-        <p class="sous-titre">On automatise les tâches qui reviennent chaque semaine, en partant de tes outils. {VSL_PRET && "Regarde la vidéo pour voir comment."}</p>
+        <p class="sous-titre">On automatise les tâches qui reviennent chaque semaine, en partant de tes outils.</p>
 
-        <!-- Le VSL, dans le haut de page (événement d'optimisation Meta : VSL vu à 50 %). Le bouton est juste dessous. -->
-        {VSL_PRET && <div class="hero-vsl"><VslPlayer /></div>}
-
+        <!-- 2026-12-08 : le bouton AVANT la vidéo (visible dès le premier écran, ~200 clics pub et 0 clic sur le bouton
+             quand il était sous la vidéo). La vidéo part seule sans son (sous-titres incrustés), « Activer le son » la reprend. -->
         <a data-cta="1" class="btn btn-primary btn-cta btn-geant" href={CTA} data-cta-haut>{ctaTexte} <span class="arrow">→</span></a>
+        <p class="rarete-cta">Nos équipes nous limitent à 3&nbsp;accompagnements par mois.</p>
+
+        {VSL_PRET && <div class="hero-vsl"><VslPlayer autoMuet /></div>}
+
         <ul class="badges-confiance" aria-label="Nos engagements">
           <li><span set:html={icBouclier}></span>Ça fonctionne, sinon remboursé</li>
           <li><span set:html={icDoc}></span>Dossier Loi&nbsp;25 écrit</li>
           <li><span set:html={icHorloge}></span>Plan écrit en 48&nbsp;h, sans engagement</li>
           <li><span set:html={icLieu}></span>Basé à Blainville, Québec</li>
         </ul>
-        <p class="rarete-cta">Nos équipes nous limitent à 3&nbsp;accompagnements par mois.</p>
 
       </div>
     </header>
@@ -574,7 +576,7 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
   .mur-grille img:hover { opacity: 1; }
   .lp .mur-note { margin: 1rem 0 0; }
 
-  .hero-vsl { width: min(820px, 100%); margin: .2rem auto 1.6rem; text-align: left; }
+  .hero-vsl { width: min(820px, 100%); margin: 1.5rem auto 1.2rem; text-align: left; }
   .titre-geant.titre-long { font-size: clamp(2.6rem, 6.4vw, 5.2rem); }
   .titre-geant .h1-suite { display: block; font-size: .5em; color: var(--texte); letter-spacing: .02em; margin-top: .35em; }
   .btn-xl { font-size: 1.02rem; padding: 1.05rem 1.9rem; justify-content: center; text-align: center; margin-top: .6rem; }
@@ -780,7 +782,7 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
     .mur-logos { margin-top: 1.8rem; padding-top: 1.3rem; }
     .mur-grille { flex-wrap: nowrap; gap: 1.1rem; justify-content: space-between; }
     .mur-grille img { height: 24px; max-width: 76px; }
-    .hero-vsl { margin: 0 auto 1.1rem; }
+    .hero-vsl { margin: 1rem auto .9rem; }
     .titre-geant.titre-long { font-size: 2.35rem; }
     .bloc { padding: 4.2rem 0; }
     .btn-xl { width: 100%; padding: 1rem 1.2rem; }
