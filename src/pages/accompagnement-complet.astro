@@ -848,8 +848,10 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
 
 <script>
   // Clics sur les appels à l'action vers le diagnostic : une intention, pas une réservation. Pixel après « oui » seulement.
+  (window as any).fourniaCompte?.('arrivee');
   document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
     a.addEventListener('click', () => {
+      (window as any).fourniaCompte?.('clic_diagnostic');
       (window as any).fourniaMeta?.('clic_diagnostic_landing', { cta: a.dataset.cta || '' });
     });
   });
