@@ -849,6 +849,14 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
 <script>
   // Clics sur les appels à l'action vers le diagnostic : une intention, pas une réservation. Pixel après « oui » seulement.
   (window as any).fourniaCompte?.('arrivee');
+  // Engagement (compteur anonyme) : est resté 15 s, a défilé jusqu'à la moitié de la page.
+  setTimeout(() => { if (document.visibilityState === 'visible') (window as any).fourniaCompte?.('reste_15s'); }, 15000);
+  const surDefilement = () => {
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight * 0.5) {
+      (window as any).fourniaCompte?.('defile_50'); window.removeEventListener('scroll', surDefilement);
+    }
+  };
+  window.addEventListener('scroll', surDefilement, { passive: true });
   document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => {
     a.addEventListener('click', () => {
       (window as any).fourniaCompte?.('clic_diagnostic');
