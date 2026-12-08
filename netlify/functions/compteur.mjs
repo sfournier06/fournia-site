@@ -6,7 +6,7 @@
 import { getStore } from '@netlify/blobs';
 
 const ETAPES = new Set([
-  'arrivee', 'reste_15s', 'defile_50', 'vsl_lecture', 'vsl_25', 'vsl_50', 'vsl_75', 'vsl_95',
+  'arrivee', 'reste_15s', 'defile_50', 'vsl_autoplay', 'vsl_lecture', 'vsl_25', 'vsl_50', 'vsl_75', 'vsl_95',
   'clic_diagnostic', 'formulaire_qualifie', 'formulaire_non_qualifie', 'clic_reserver', 'reservation',
 ]);
 const ROBOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|meta-externalagent/i;

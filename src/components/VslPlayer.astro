@@ -22,10 +22,13 @@ const {
   titreAria = 'Comment gagner 5 à 20 heures par semaine',
   suivi = true,
   compact = false,
+  // autoMuet (2026-12-08) : la vidéo part seule, sans son, quand elle entre à l'écran (sous-titres incrustés).
+  // Un bouton « Activer le son » la reprend du début avec le son. Les paliers VSL_* ne comptent qu'avec le son.
+  autoMuet = false,
 } = Astro.props;
 const DUREE = duree;
 ---
-<div class:list={["vsl-bloc", compact && "vsl-compact"]} data-vsl data-src={src} data-apercu={apercu} data-suivi={suivi ? "oui" : "non"}>
+<div class:list={["vsl-bloc", compact && "vsl-compact"]} data-vsl data-src={src} data-apercu={apercu} data-suivi={suivi ? "oui" : "non"} data-auto-muet={autoMuet ? "oui" : "non"}>
 
   <div class="vsl-cadre">
     <video
@@ -57,6 +60,15 @@ const DUREE = duree;
       <button type="button" class="vsl-clic" aria-label={`Lire la vidéo : ${titreAria} (${DUREE})`}></button>
       <p class="vsl-bientot" role="status" hidden>La vidéo arrive bientôt.</p>
     </div>
+
+    {autoMuet && (
+      <button type="button" class="vsl-son-btn" hidden aria-label={`Activer le son et reprendre la vidéo du début : ${titreAria}`}>
+        <span class="vsl-son-pastille">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Activer le son
+        </span>
+      </button>
+    )}
   </div>
 </div>
 
@@ -68,17 +80,49 @@ const DUREE = duree;
     const play = bloc.querySelector<HTMLButtonElement>('.vsl-clic')!;
     const bientot = bloc.querySelector<HTMLElement>('.vsl-bientot')!;
 
-    play.addEventListener('click', () => {
+    const sonBtn = bloc.querySelector<HTMLButtonElement>('.vsl-son-btn');
+    let avecSon = false;
+
+    const lireAvecSon = () => {
       if (!src) { bientot.hidden = false; return; }
+      avecSon = true;
       video.loop = false;
       video.muted = false;
-      video.src = src;
+      if (!video.currentSrc.includes(src)) video.src = src;
       video.currentTime = 0;
       video.controls = true;
       vignette.hidden = true;
+      if (sonBtn) sonBtn.hidden = true;
       video.play().catch(() => {});
       if (bloc.dataset.suivi === 'oui') (window as any).fourniaCompte?.('vsl_lecture');
-    });
+    };
+    play.addEventListener('click', lireAvecSon);
+    sonBtn?.addEventListener('click', lireAvecSon);
+
+    // Lecture automatique sans son : seulement si la vidéo est à l'écran, sans « mouvement réduit » ni « économie de données ».
+    // Si le navigateur refuse l'autoplay, la vignette reste et le clic marche comme avant.
+    const economie = (navigator as any).connection?.saveData === true;
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (bloc.dataset.autoMuet === 'oui' && src && sonBtn && !economie && !reduit && 'IntersectionObserver' in window) {
+      let compte = false;
+      new IntersectionObserver((entrees) => {
+        for (const e of entrees) {
+          if (avecSon) return;
+          if (e.isIntersecting) {
+            video.muted = true;
+            video.loop = true;
+            if (!video.currentSrc.includes(src)) { video.preload = 'auto'; video.src = src; }
+            video.play().then(() => {
+              vignette.hidden = true;
+              sonBtn.hidden = false;
+              if (!compte && bloc.dataset.suivi === 'oui') { compte = true; (window as any).fourniaCompte?.('vsl_autoplay'); }
+            }).catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        }
+      }, { threshold: 0.25 }).observe(bloc);
+    }
 
     // Suivi de visionnement : une seule fois chaque palier, seulement pour le VSL final (pas l'aperçu).
     // fourniaEvent (Consentement.astro) n'envoie rien tant que le visiteur n'a pas accepté.
@@ -86,7 +130,7 @@ const DUREE = duree;
     const paliers: [number, string][] = [[0, 'vsl_debut'], [25, 'VSL_25'], [50, 'VSL_50'], [75, 'VSL_75'], [95, 'VSL_95']];
     const envoyes = new Set<string>();
     video.addEventListener('timeupdate', () => {
-      if (bloc.dataset.suivi !== 'oui') return;
+      if (bloc.dataset.suivi !== 'oui' || !avecSon) return;
       if (!src || !video.currentSrc.includes(src) || !video.duration) return;
       const pct = (video.currentTime / video.duration) * 100;
       for (const [seuil, nom] of paliers) {
@@ -137,6 +181,16 @@ const DUREE = duree;
   .vsl-cadre:hover .vsl-play { transform: scale(1.08); }
   @keyframes vsl-pouls { 0% { box-shadow: 0 0 0 0 rgba(183,217,76,.45), 0 12px 30px rgba(0,0,0,.5); } 70%, 100% { box-shadow: 0 0 0 18px rgba(183,217,76,0), 0 12px 30px rgba(0,0,0,.5); } }
   @media (prefers-reduced-motion: reduce) { .vsl-play { animation: none; } }
+
+  /* Bouton « Activer le son » : tout le cadre est cliquable, la pastille dit quoi faire. */
+  .vsl-son-btn { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer;
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 4%; border-radius: inherit; }
+  .vsl-son-btn[hidden] { display: none; }
+  .vsl-son-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
+  .vsl-son-pastille { display: inline-flex; align-items: center; gap: .55rem; font: 700 clamp(.85rem, 1.8vw, 1.1rem)/1 inherit; color: #0b0b0c; background: var(--lime);
+    border-radius: 100px; padding: .7em 1.15em; box-shadow: 0 0 0 0 rgba(183,217,76,.45), 0 10px 26px rgba(0,0,0,.5); animation: vsl-pouls 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+  .vsl-son-pastille svg { width: 1.25em; height: 1.25em; }
+  @media (prefers-reduced-motion: reduce) { .vsl-son-pastille { animation: none; } }
 
   .vsl-bientot { position: absolute; left: 6%; bottom: 1rem; z-index: 2; margin: 0; font-size: .92rem; font-weight: 600; color: #0b0b0c; background: var(--lime); border-radius: 100px; padding: .4rem 1rem; white-space: nowrap; }
 
