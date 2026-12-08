@@ -12,7 +12,8 @@
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
-    "astro": "^5.7.0",
-    "@astrojs/sitemap": "^3.3.0"
+    "@astrojs/sitemap": "^3.3.0",
+    "@netlify/blobs": "^8.2.0",
+    "astro": "^5.7.0"
   }
 }

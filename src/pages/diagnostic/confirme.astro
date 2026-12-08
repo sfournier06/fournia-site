@@ -63,6 +63,7 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
         localStorage.removeItem('fournia-reservation-amorcee');
       } catch (e) { return; }
       (window as any).fourniaEvent?.('reservation_confirmee', { page: location.pathname });
+      (window as any).fourniaCompte?.('reservation');
       // Meta : événement standard Schedule (rendez-vous réservé). Même verrou de session que ci-dessus.
       (window as any).fourniaMeta?.('Schedule', { content_name: 'diagnostic' }, true); };
     if (document.readyState === 'complete') setTimeout(envoyer, 300); else window.addEventListener('load', () => setTimeout(envoyer, 300));

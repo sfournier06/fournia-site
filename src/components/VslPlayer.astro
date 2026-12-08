@@ -77,6 +77,7 @@ const DUREE = duree;
       video.controls = true;
       vignette.hidden = true;
       video.play().catch(() => {});
+      if (bloc.dataset.suivi === 'oui') (window as any).fourniaCompte?.('vsl_lecture');
     });
 
     // Suivi de visionnement : une seule fois chaque palier, seulement pour le VSL final (pas l'aperçu).
@@ -94,6 +95,7 @@ const DUREE = duree;
           (window as any).fourniaEvent?.(nom, { page: location.pathname, video: 'vsl-accompagnement' });
           // Meta : seulement les paliers de 25 % et plus (vsl_debut reste en GA4). Pixel chargé après « oui » au bandeau.
           if (nom !== 'vsl_debut') (window as any).fourniaMeta?.(nom, { video: 'vsl-accompagnement' });
+          if (nom !== 'vsl_debut') (window as any).fourniaCompte?.(nom.toLowerCase());
         }
       }
     });

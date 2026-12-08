@@ -71,6 +71,20 @@ const pixelInit = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n
     try{ fetch('/api/evenement',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
       body:JSON.stringify({event_name:nom,event_id:id,event_source_url:location.href,custom_data:donnees,user:identite||null})}); }catch(e){}
   };
+  // Compteur anonyme (2026-12-08, netlify/functions/compteur.mjs) : compte le parcours SANS consentement requis, parce
+  // qu'il ne garde rien de personnel (ni témoin, ni IP, ni identifiant) : seulement le jour, l'étape et la source
+  // (meta / autre). sessionStorage sert seulement à ne pas compter deux fois la même étape dans le même onglet.
+  window.fourniaCompte=function(etape){
+    try{
+      var q=new URLSearchParams(location.search), s=(q.get('utm_source')||'').toLowerCase();
+      if(/^(meta|ig|fb|facebook|instagram)$/.test(s)||q.get('fbclid'))sessionStorage.setItem('fournia-src','meta');
+      var src=sessionStorage.getItem('fournia-src')||'autre', k='fournia-c-'+etape;
+      if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
+      var b=JSON.stringify({etape:etape,source:src});
+      if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/compteur',new Blob([b],{type:'text/plain'}))))
+        fetch('/api/compteur',{method:'POST',keepalive:true,body:b});
+    }catch(e){}
+  };
   // ---- Mesure détaillée (envoyée seulement après le « oui ») ----
   var P=function(){return location.pathname};
   function txt(el){return (el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80)}
