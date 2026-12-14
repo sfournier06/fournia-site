@@ -189,13 +189,16 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
             var t = {
               soirees: 'Récupère <em>tes soirées</em>',
               outils: "Moins d'admin, <em>sans changer d'outils</em>",
-              'appel-manque': 'Chaque demande reçoit <em>une réponse</em>',
+              'appel-manque': 'Ne rate plus <em>un appel</em>',
               soumission: 'Tes soumissions relancées <em>au bon moment</em>',
-              relances: 'Tes relances partent <em>à temps</em>',
+              relances: 'Tes anciens clients <em>attendent</em>',
               methode: "Pourquoi ton outil d'IA <em>dort</em>"
             };
             try {
-              var a = new URLSearchParams(location.search).get('angle');
+              // 2026-12-14 : sans ?angle=, on le déduit du nom de la pub (utm_content = {{ad.name}}, ex. FNA_META_relances_statique_V1).
+              var q = new URLSearchParams(location.search);
+              var a = q.get('angle');
+              if (!a) { var m = (q.get('utm_content') || '').toLowerCase().match(/appel-manque|soumission|soirees|relances|methode/); if (m) a = m[0]; }
               var h = document.getElementById('titre-angle');
               if (a && t[a] && h) { h.innerHTML = t[a]; h.classList.toggle('titre-long', a !== 'soirees'); }
             } catch (e) {}

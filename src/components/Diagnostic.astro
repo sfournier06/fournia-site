@@ -292,6 +292,9 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
   const stepOk = document.getElementById('step-qualified');
   const stepNo = document.getElementById('step-rejected');
 
+  // Compteur : la personne est arrivée sur le formulaire (après le clic sur le bouton de la landing ou d'ailleurs).
+  if (window.fourniaCompte) window.fourniaCompte('form_vu'); else window.addEventListener('load', () => window.fourniaCompte?.('form_vu'));
+
   function isQualified(d) {
     if (d.type === 'particulier') return false;
     if (d.intention === 'non') return false;
