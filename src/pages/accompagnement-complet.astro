@@ -852,7 +852,16 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
   // Clics sur les appels à l'action vers le diagnostic : une intention, pas une réservation. Pixel après « oui » seulement.
   (window as any).fourniaCompte?.('arrivee');
   // Engagement (compteur anonyme) : est resté 15 s, a défilé jusqu'à la moitié de la page.
-  setTimeout(() => { if (document.visibilityState === 'visible') (window as any).fourniaCompte?.('reste_15s'); }, 15000);
+  // Visite15s (2026-12-14) : même seuil, envoyé à Meta (pixel + serveur) pour optimiser la campagne sur les visiteurs
+  // qui lisent. Rien sans le « oui » au bandeau ; si le « oui » arrive après les 15 s, l'événement part à ce moment-là.
+  setTimeout(() => {
+    if (document.visibilityState !== 'visible') return;
+    (window as any).fourniaCompte?.('reste_15s');
+    const envoyer = () => (window as any).fourniaMeta?.('Visite15s', { page: 'accompagnement-complet' });
+    let oui = false; try { oui = localStorage.getItem('fournia-consentement') === 'oui'; } catch (e) {}
+    if (oui) { envoyer(); return; }
+    document.querySelector('#consentement [data-choix="oui"]')?.addEventListener('click', () => setTimeout(envoyer, 50), { once: true });
+  }, 15000);
   const surDefilement = () => {
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight * 0.5) {
       (window as any).fourniaCompte?.('defile_50'); window.removeEventListener('scroll', surDefilement);
