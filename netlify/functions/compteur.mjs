@@ -8,6 +8,10 @@ import { getStore } from '@netlify/blobs';
 const ETAPES = new Set([
   'arrivee', 'reste_15s', 'defile_50', 'vsl_autoplay', 'vsl_lecture', 'vsl_25', 'vsl_50', 'vsl_75', 'vsl_95',
   'clic_diagnostic', 'form_vu', 'formulaire_qualifie', 'formulaire_non_qualifie', 'clic_reserver', 'reservation',
+  // Bandeau de témoins sur la landing (2026-12-14) : choix compté sans rien de personnel, pour connaître le taux d'acceptation.
+  'consent_affiche', 'consent_oui', 'consent_non', 'consent_deja_oui', 'consent_deja_non',
+  // Visite15s réellement envoyée à Meta (visiteur resté 15 s ET « oui » au bandeau).
+  'meta_visite15s',
 ]);
 const ROBOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|meta-externalagent/i;
 
