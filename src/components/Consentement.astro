@@ -78,9 +78,11 @@ const pixelInit = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n
     try{
       var q=new URLSearchParams(location.search), s=(q.get('utm_source')||'').toLowerCase();
       if(/^(meta|ig|fb|facebook|instagram)$/.test(s)||q.get('fbclid'))sessionStorage.setItem('fournia-src','meta');
+      // Nom de la pub (utm_content) gardé pour l'onglet : le compteur se lit par pub. Un nom de pub, aucune donnée personnelle.
+      if(q.get('utm_content'))sessionStorage.setItem('fournia-pub',q.get('utm_content').slice(0,80));
       var src=sessionStorage.getItem('fournia-src')||'autre', k='fournia-c-'+etape;
       if(sessionStorage.getItem(k))return; sessionStorage.setItem(k,'1');
-      var b=JSON.stringify({etape:etape,source:src});
+      var b=JSON.stringify({etape:etape,source:src,pub:sessionStorage.getItem('fournia-pub')||''});
       if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/compteur',new Blob([b],{type:'text/plain'}))))
         fetch('/api/compteur',{method:'POST',keepalive:true,body:b});
     }catch(e){}

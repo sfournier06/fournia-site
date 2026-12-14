@@ -7,7 +7,7 @@ import { getStore } from '@netlify/blobs';
 
 const ETAPES = new Set([
   'arrivee', 'reste_15s', 'defile_50', 'vsl_autoplay', 'vsl_lecture', 'vsl_25', 'vsl_50', 'vsl_75', 'vsl_95',
-  'clic_diagnostic', 'formulaire_qualifie', 'formulaire_non_qualifie', 'clic_reserver', 'reservation',
+  'clic_diagnostic', 'form_vu', 'formulaire_qualifie', 'formulaire_non_qualifie', 'clic_reserver', 'reservation',
 ]);
 const ROBOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|meta-externalagent/i;
 
@@ -20,8 +20,11 @@ export default async (req) => {
   if (!ETAPES.has(etape)) return new Response(null, { status: 400 });
   const source = d.source === 'meta' ? 'meta' : 'autre';
   const jour = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+  // Nom de la pub (utm_content), 4e segment de la clé (2026-12-14). « macro » = Meta n'a pas remplacé {{ad.name}}.
+  const brut = String(d.pub || '');
+  const pub = brut.includes('{') ? 'macro' : (brut.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').slice(0, 60) || '-');
   try {
-    await getStore('compteur').set(`${jour}/${etape}/${source}/${crypto.randomUUID()}`, '');
+    await getStore('compteur').set(`${jour}/${etape}/${source}/${pub}/${crypto.randomUUID()}`, '');
   } catch (e) {
     console.error('compteur', String(e).slice(0, 200));
   }
