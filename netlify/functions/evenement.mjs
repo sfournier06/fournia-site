@@ -9,7 +9,7 @@ import { identiteHachee, lireTemoin, envoyerMeta } from '../lib/meta.mjs';
 
 const PERMIS = new Set([
   'Lead', 'InitiateCheckout', 'Schedule',
-  'VSL_25', 'VSL_50', 'VSL_75', 'VSL_95', 'clic_diagnostic_landing',
+  'VSL_25', 'VSL_50', 'VSL_75', 'VSL_95', 'clic_diagnostic_landing', 'Visite15s',
 ]);
 const AVEC_IDENTITE = new Set(['Lead', 'InitiateCheckout']);
 
