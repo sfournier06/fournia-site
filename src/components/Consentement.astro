@@ -137,9 +137,14 @@ const pixelInit = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n
   var boite=document.getElementById('consentement');
   var choix=lire();
   if(choix==='oui')activer(); else if(choix!=='non')boite.hidden=false;
+  // Taux d'acceptation du bandeau (2026-12-14), landing pub seulement, compteur anonyme : affiché / oui / non,
+  // plus les visiteurs qui avaient déjà choisi lors d'une visite précédente.
+  var LP=/accompagnement-complet/.test(location.pathname);
+  if(LP)window.fourniaCompte(choix==='oui'?'consent_deja_oui':choix==='non'?'consent_deja_non':'consent_affiche');
   boite.addEventListener('click',function(e){
     var b=e.target.closest('[data-choix]'); if(!b)return;
     ecrire(b.getAttribute('data-choix')); boite.hidden=true;
+    if(LP)window.fourniaCompte(b.getAttribute('data-choix')==='oui'?'consent_oui':'consent_non');
     if(b.getAttribute('data-choix')==='oui'){activer();window.fourniaEvent('consentement_accepte',{page:P()});}
   });
   window.fourniaTemoins=function(){boite.hidden=false};

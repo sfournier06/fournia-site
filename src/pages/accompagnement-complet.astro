@@ -852,16 +852,24 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
   // Clics sur les appels à l'action vers le diagnostic : une intention, pas une réservation. Pixel après « oui » seulement.
   (window as any).fourniaCompte?.('arrivee');
   // Engagement (compteur anonyme) : est resté 15 s, a défilé jusqu'à la moitié de la page.
-  // Visite15s (2026-12-14) : même seuil, envoyé à Meta (pixel + serveur) pour optimiser la campagne sur les visiteurs
-  // qui lisent. Rien sans le « oui » au bandeau ; si le « oui » arrive après les 15 s, l'événement part à ce moment-là.
-  setTimeout(() => {
-    if (document.visibilityState !== 'visible') return;
+  // Visite15s (2026-12-14) : 15 s de page VISIBLE (cumulées, pas un seul minuteur qui rate si l'onglet est en
+  // arrière-plan pile à 15 s). Compteur anonyme pour tous ; envoyé à Meta (pixel + serveur) seulement après le « oui »
+  // au bandeau, ou au moment du « oui » s'il arrive après. meta_visite15s compte ce qui est vraiment parti chez Meta.
+  const quinze = () => {
     (window as any).fourniaCompte?.('reste_15s');
-    const envoyer = () => (window as any).fourniaMeta?.('Visite15s', { page: 'accompagnement-complet' });
-    let oui = false; try { oui = localStorage.getItem('fournia-consentement') === 'oui'; } catch (e) {}
-    if (oui) { envoyer(); return; }
-    document.querySelector('#consentement [data-choix="oui"]')?.addEventListener('click', () => setTimeout(envoyer, 50), { once: true });
-  }, 15000);
+    const envoyer = () => {
+      let oui = false; try { oui = localStorage.getItem('fournia-consentement') === 'oui'; } catch (e) {}
+      if (!oui) return false;
+      (window as any).fourniaMeta?.('Visite15s', { page: 'accompagnement-complet' });
+      (window as any).fourniaCompte?.('meta_visite15s');
+      return true;
+    };
+    if (!envoyer()) document.querySelector('#consentement [data-choix="oui"]')?.addEventListener('click', () => setTimeout(envoyer, 50), { once: true });
+  };
+  let secondesVues = 0;
+  const tic = setInterval(() => {
+    if (document.visibilityState === 'visible' && ++secondesVues >= 15) { clearInterval(tic); quinze(); }
+  }, 1000);
   const surDefilement = () => {
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight * 0.5) {
       (window as any).fourniaCompte?.('defile_50'); window.removeEventListener('scroll', surDefilement);
