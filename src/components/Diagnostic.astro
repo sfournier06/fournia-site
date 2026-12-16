@@ -66,7 +66,19 @@ const TU = {
   okTitle: "C'est un fit. Réserve ton appel.",
   noSub: "Le diagnostic est pour les PME avec une équipe et un besoin concret. On a tes coordonnées : si ça change, écris-nous.",
 };
-const T = (!en && tu) ? { ...T0, ...TU } : T0;
+// Formulaire court (2026-12-15, décision de Simon) : sur la variante des pubs, 3 champs seulement (prénom,
+// cellulaire, courriel), aucune question de qualification, tout le monde voit le calendrier. Simon qualifie
+// lui-même à l'appel (des reps). /diagnostic/ et /en/diagnostic/ gardent le formulaire complet.
+const court = !en && tu;
+const COURT = {
+  h1a: 'Réserve ton ', h1b: 'diagnostic gratuit', h1c: '',
+  lead: "30 minutes avec Simon pour voir où ta PME perd du temps et par où commencer. Sans engagement.",
+  hint: 'Trois champs, puis tu choisis ton heure.',
+  tel: 'Cellulaire', envoyer: 'Choisir mon heure',
+  okTitle: 'Parfait. Choisis ton heure.',
+  okSub: "30 minutes, sans engagement. Si aucune heure ne te convient, je t'appelle.",
+};
+const T = court ? { ...T0, ...TU, ...COURT } : (!en && tu) ? { ...T0, ...TU } : T0;
 
 // Pixel Meta : inactif tant que vide. Pre-requis : /confidentialite en ligne + artefact Loi 25.
 const FB_PIXEL_ID = '2092349601673992';
@@ -185,18 +197,18 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
       <span class="eyebrow">{T.eyebrow}</span>
       <h1>{T.h1a}<span class="accent">{T.h1b}</span>{T.h1c}</h1>
       <p class="lead">{T.lead}</p>
-      <div class="chips">
+      {!court && <div class="chips">
         {T.chips.map((c) => <span class="chip">{c}</span>)}
-      </div>
+      </div>}
 
-      <div class="proof">
+      {!court && <div class="proof">
         <p class="proof-line"><span class="proof-ico">&#10003;</span> {T.proof1}</p>
         <p class="proof-line"><span class="proof-ico">&#10003;</span> {T.proof2}</p>
-      </div>
+      </div>}
 
       <p class="formhint">{T.hint}</p>
 
-      <form id="qualForm" name="diagnostic-qualification" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <form id="qualForm" data-court={court ? '1' : undefined} name="diagnostic-qualification" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="diagnostic-qualification" />
         <input type="hidden" name="qualifie" id="f-qualifie" value="" />
         <input type="hidden" name="langue" value={lang} />
@@ -209,7 +221,7 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
         <input type="hidden" name="utm_content" value="" />
         <p class="hp"><label>Ne pas remplir <input name="bot-field" /></label></p>
 
-        <div class="field">
+        {!court && <Fragment><div class="field">
           <label for="type">{T.vous}</label>
           <select id="type" name="type" required>
             <option value="">{T.choisir}</option>
@@ -238,21 +250,35 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
             <option value="explore">{T.explore}</option>
             <option value="non">{T.non}</option>
           </select>
-        </div>
+        </div></Fragment>}
 
-        <div class="row2">
-          <div class="field"><label for="prenom">{T.prenom}</label><input id="prenom" name="prenom" autocomplete="given-name" required /></div>
-          <div class="field"><label for="nom">{T.nom}</label><input id="nom" name="nom" autocomplete="family-name" required /></div>
-        </div>
-        <div class="field"><label for="courriel">{T.courriel}</label><input id="courriel" name="courriel" type="email" autocomplete="email" required /></div>
-        <div class="row2">
-          <div class="field"><label for="telephone">{T.tel}</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" /></div>
-          <div class="field"><label for="entreprise">{T.entreprise}</label><input id="entreprise" name="entreprise" autocomplete="organization" /></div>
-        </div>
+        {court ? (
+          <Fragment>
+            <div class="field"><label for="prenom">{T.prenom}</label><input id="prenom" name="prenom" autocomplete="given-name" required /></div>
+            <div class="field"><label for="telephone">{T.tel}</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required /></div>
+            <div class="field"><label for="courriel">{T.courriel}</label><input id="courriel" name="courriel" type="email" autocomplete="email" required /></div>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <div class="row2">
+              <div class="field"><label for="prenom">{T.prenom}</label><input id="prenom" name="prenom" autocomplete="given-name" required /></div>
+              <div class="field"><label for="nom">{T.nom}</label><input id="nom" name="nom" autocomplete="family-name" required /></div>
+            </div>
+            <div class="field"><label for="courriel">{T.courriel}</label><input id="courriel" name="courriel" type="email" autocomplete="email" required /></div>
+            <div class="row2">
+              <div class="field"><label for="telephone">{T.tel}</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" /></div>
+              <div class="field"><label for="entreprise">{T.entreprise}</label><input id="entreprise" name="entreprise" autocomplete="organization" /></div>
+            </div>
+          </Fragment>
+        )}
 
         <button type="submit" class="btn btn-primary submit">{T.envoyer} <span class="arrow">&#8594;</span></button>
         <p class="note">{T.consent}</p>
       </form>
+      {court && <div class="proof" style="margin:1.6rem 0 0">
+        <p class="proof-line"><span class="proof-ico">&#10003;</span> {T.proof1}</p>
+        <p class="proof-line"><span class="proof-ico">&#10003;</span> {T.proof2}</p>
+      </div>}
     </div>
 
     <!-- ETAPE 2A : qualifie -> booking -->
@@ -296,6 +322,7 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
   if (window.fourniaCompte) window.fourniaCompte('form_vu'); else window.addEventListener('load', () => window.fourniaCompte?.('form_vu'));
 
   function isQualified(d) {
+    if (form.dataset.court) return true; // formulaire court : pas de tri, Simon qualifie à l'appel
     if (d.type === 'particulier') return false;
     if (d.intention === 'non') return false;
     if (d.type === 'autonome' && d.employes === 'moi') return false;
