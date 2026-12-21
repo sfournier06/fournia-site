@@ -36,6 +36,7 @@
 - [C'est quoi un audit IA et qu'est-ce que ça donne pour une PME au Québec ?](https://fournia.net/blog/audit-ia-pme-quebec-contenu-resultats-2026) : contenu d'un audit IA, livrables, déroulement, préparation en une heure, critères de qualité, Loi 25 et règle de dépôt IRIA.
 - [Comment connecter ses outils (CRM, courriel, Shopify) avec l'IA dans une PME au Québec ?](https://fournia.net/blog/connecter-crm-courriel-shopify-ia-pme-quebec-2026) : trois niveaux de connexion (intégration native, plateforme d'automatisation, API), place de l'IA dans le flux, premier flux à choisir, pièges et Loi 25 (article 17).
 - [Outil IA configuré ou automatisation sur mesure : quelle différence pour une PME ?](https://fournia.net/blog/outil-ia-configure-ou-automatisation-sur-mesure-pme-quebec-2026) : coûts des forfaits d'entrée, limites (volume, exceptions, intégrations), propriété au contrat, séquence conseillée et Loi 25.
+- [Quels outils IA pour automatiser le service client d'une PME au Québec ?](https://fournia.net/blog/outils-ia-service-client-pme-quebec-2026) : trois familles d'outils (plateformes de support, robots de clavardage, automatisations sur mesure), modèles de prix, responsabilité du robot (Moffatt c. Air Canada), français et Loi 25.
 
 ## English
 The whole site is also available in English (same pages, same content).
