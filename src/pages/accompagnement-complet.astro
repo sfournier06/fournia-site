@@ -9,7 +9,10 @@ import { VSL_PRET } from '../data/vsl.mjs';
 import DemoAvecSans from '../components/DemoAvecSans.astro';
 import Realisations from '../components/Realisations.astro';
 
-const CTA = '/diagnostic/tu/';
+// 2026-12-21 (décision de Simon : « quand ça dit réserver, ouvrir directement sur les heures ») : les boutons mènent
+// droit au calendrier de la plateforme, sans formulaire avant. Après la réservation, le calendrier redirige vers
+// /diagnostic/confirme/ (VSL + option d'annuler). L'ancienne étape /diagnostic/tu/ reste en ligne, sans lien d'ici.
+const CTA = 'https://liens.fournia.net/widget/booking/2Q3gAQkopvF9qtynB4Ct?lang=fr';
 const ctaTexte = 'Réclame ton diagnostic gratuit de 30 minutes';
 
 
@@ -500,14 +503,14 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
       if (consentement) new MutationObserver(maj).observe(consentement, { attributes: true, attributeFilter: ['hidden'] });
     }
 
-    // Provenance : l'angle de la pub et les UTM suivent jusqu'au formulaire de /diagnostic/ (champs cachés).
+    // Provenance : les UTM suivent jusqu'au calendrier (la plateforme les attache au contact).
     // Jamais fbclid ni aucun identifiant publicitaire.
     try {
       const q = new URLSearchParams(location.search);
       const garder = new URLSearchParams();
       ['angle', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((k) => { const v = q.get(k); if (v) garder.set(k, v.slice(0, 120)); });
       garder.set('de', 'accompagnement-complet');
-      document.querySelectorAll<HTMLAnchorElement>('a[href="/diagnostic/tu/"]').forEach((a) => { a.href = '/diagnostic/tu/?' + garder.toString(); });
+      document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => { a.href = a.href + '&' + garder.toString(); });
     } catch (e) {}
   </script>
 </Base>
@@ -880,6 +883,8 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
     a.addEventListener('click', () => {
       (window as any).fourniaCompte?.('clic_diagnostic');
       (window as any).fourniaMeta?.('clic_diagnostic_landing', { cta: a.dataset.cta || '' });
+      // Marque « réservation amorcée » : /diagnostic/confirme/ ne compte un rendez-vous que s'il suit ce clic (3 h).
+      try { localStorage.setItem('fournia-reservation-amorcee', String(Date.now())); } catch (_) {}
     });
   });
 </script>
