@@ -70,13 +70,18 @@ const TU = {
 // cellulaire, courriel), aucune question de qualification, tout le monde voit le calendrier. Simon qualifie
 // lui-même à l'appel (des reps). /diagnostic/ et /en/diagnostic/ gardent le formulaire complet.
 const court = !en && tu;
+// 2026-12-21 (décision de Simon : « rendre ça plus accessible de prendre rendez-vous ») : le calendrier est
+// intégré directement dans la page, en premier. La personne choisit son heure et entre ses coordonnées dans le
+// calendrier, en un seul écran. Le formulaire de 3 champs passe en dessous, pour qui ne trouve pas d'heure.
 const COURT = {
   h1a: 'Réserve ton ', h1b: 'diagnostic gratuit', h1c: '',
   lead: "30 minutes avec Simon pour voir où ta PME perd du temps et par où commencer. Sans engagement.",
-  hint: 'Trois champs, puis tu choisis ton heure.',
-  tel: 'Cellulaire', envoyer: 'Choisir mon heure',
-  okTitle: 'Parfait. Choisis ton heure.',
-  okSub: "30 minutes, sans engagement. Si aucune heure ne te convient, je t'appelle.",
+  hint: 'Choisis ton heure, puis entre ton prénom, ton cell et ton courriel.',
+  autreTitre: 'Aucune heure ne te va ?',
+  autreHint: "Laisse ton cell et je t'appelle pour en trouver une.",
+  tel: 'Cellulaire', envoyer: 'Envoyer',
+  okTitle: "C'est noté.",
+  okSub: "Je t'appelle pour trouver une heure qui te va. 30 minutes, sans engagement.",
 };
 const T = court ? { ...T0, ...TU, ...COURT } : (!en && tu) ? { ...T0, ...TU } : T0;
 
@@ -177,6 +182,14 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
   .book-btn { display: inline-flex; margin-bottom: 1.4rem; }
   .alt-link { display: inline-block; margin-top: .4rem; color: var(--lime); font-size: .92rem; }
 
+  /* Calendrier intégré (variante des pubs) */
+  .card.large { max-width: min(720px, 100%); }
+  .cal { margin: 0 -.4rem 1.6rem; min-height: 620px; border-radius: 14px; overflow: hidden; background: #fff; }
+  .cal iframe { width: 100%; min-height: 620px; border: none; overflow: hidden; display: block; }
+  @media (max-width: 560px) { .cal { margin: 0 -.5rem 1.4rem; } }
+  .autre { border-top: 1px solid var(--glass-b); padding-top: 1.4rem; margin-top: .4rem; }
+  .autre h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: .35rem; }
+
   .foot { position: relative; z-index: 1; margin-top: 2rem; text-align: center; color: var(--mute-d); font-size: .82rem; }
   .foot a { color: var(--mute); } .foot a:hover { color: var(--lime); }
 </style>
@@ -191,7 +204,7 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
 <div class="shell">
   <a href={en ? "/en/" : "/"} class="brand"><span class="mark" set:html={markSvg}></span><span>Fourn<span class="ia">IA</span></span></a>
 
-  <div class="card">
+  <div class={court ? 'card large' : 'card'}>
     <!-- ETAPE 1 : formulaire de qualification -->
     <div id="step-form">
       <span class="eyebrow">{T.eyebrow}</span>
@@ -207,6 +220,17 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
       </div>}
 
       <p class="formhint">{T.hint}</p>
+
+      {court && <Fragment>
+        <div class="cal">
+          <iframe id="2Q3gAQkopvF9qtynB4Ct_1766350000000" src={booking} title="Calendrier du diagnostic gratuit" scrolling="no"></iframe>
+        </div>
+        <script is:inline src="https://liens.fournia.net/js/form_embed.js" type="text/javascript"></script>
+        <div class="autre">
+          <h2>{T.autreTitre}</h2>
+          <p class="formhint">{T.autreHint}</p>
+        </div>
+      </Fragment>}
 
       <form id="qualForm" data-court={court ? '1' : undefined} name="diagnostic-qualification" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="diagnostic-qualification" />
@@ -286,7 +310,7 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
       <div class="result-icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
       <h2>{T.okTitle}</h2>
       <p>{T.okSub}</p>
-      <a id="book-link" class="btn btn-primary book-btn" href={booking}>{T.book} <span class="arrow">&#8594;</span></a>
+      {!court && <a id="book-link" class="btn btn-primary book-btn" href={booking}>{T.book} <span class="arrow">&#8594;</span></a>}
     </div>
 
     <!-- ETAPE 2B : non qualifie -->
@@ -368,6 +392,28 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  // Calendrier intégré (variante des pubs) : la première interaction dans le calendrier vaut le clic « Réserver »
+  // d'avant (même signal d'intention, même marque pour que /diagnostic/confirme/ compte la réservation).
+  const calFrame = document.querySelector(".cal iframe");
+  if (calFrame) {
+    let amorce = false;
+    const amorcer = () => {
+      if (amorce) return; amorce = true;
+      if (window.fourniaMeta) window.fourniaMeta('InitiateCheckout', { content_name: 'diagnostic' }, true, null);
+      if (window.fourniaCompte) window.fourniaCompte('clic_reserver');
+      try { localStorage.setItem('fournia-reservation-amorcee', String(Date.now())); } catch (_) {}
+    };
+    window.addEventListener('blur', () => setTimeout(() => { if (document.activeElement === calFrame) amorcer(); }, 0));
+    // Le calendrier prévient la page quand le rendez-vous est pris (["msgsndr-booking-complete", ...]), puis envoie
+    // toute la page vers /diagnostic/confirme/ (réglage « redirection » du calendrier). On repose la marque par sécurité.
+    window.addEventListener('message', (e) => {
+      if (Array.isArray(e.data) && e.data[0] === 'msgsndr-booking-complete') {
+        amorcer();
+        try { localStorage.setItem('fournia-reservation-amorcee', String(Date.now())); } catch (_) {}
+      }
+    });
+  }
+
   // Clic sur "Reserver mon appel" (ouvre le calendrier en nouvel onglet) : signal
   // d'intention de booking, capte le geste meme si le postMessage Schedule ne revient pas.
   if (bookLink) bookLink.addEventListener('click', () => {
@@ -378,7 +424,7 @@ const markSvg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" a
   });
 </script>
   <!-- Bulle de clavardage SaaS AI System : les messages arrivent dans la boite unifiee du CRM. -->
-  <ChatDiffere />
+  {!court && <ChatDiffere />}
   <Consentement lang={lang} />
 </body>
 </html>

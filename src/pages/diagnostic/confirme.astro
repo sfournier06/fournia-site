@@ -19,15 +19,27 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
     <div class="carte">
       <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h1>C'est réservé. On se parle bientôt.</h1>
-      <p class="lead">Pour qu'on profite au maximum de nos 30 minutes, prends deux minutes pour préparer trois choses. Pas besoin de chiffres exacts : on va les estimer ensemble.</p>
+      <p class="lead">Avant notre appel, regarde cette vidéo : ce que FournIA fait, pour qui, et comment ça marche.</p>
+      <div class="loom-lecteur">
+        <VslPlayer accroche="Avant notre appel" suivi={false} />
+      </div>
+      <div class="annuler">
+        <p><strong>Ça ne s'applique pas à toi ?</strong> Si, après la vidéo, tu trouves que ce n'est pas pour ton entreprise, aucun malaise : écris-moi un mot et j'annule l'appel.</p>
+        <a class="annuler-lien" href="mailto:s.fournier@fournia.net?subject=Annuler%20mon%20diagnostic">Annuler mon appel</a>
+      </div>
+
+      <h2>Prépare trois choses</h2>
+      <p>Pour qu'on profite au maximum de nos 30 minutes. Pas besoin de chiffres exacts : on va les estimer ensemble.</p>
       <ol class="prep">
         <li><strong>Les trois tâches qui t'énervent le plus</strong> dans ta semaine.</li>
         <li><strong>Qui les fait</strong>, et à peu près combien de temps ça prend.</li>
         <li><strong>La liste de tes outils</strong> : ton courriel, ton calendrier, ton logiciel de facturation, ton CRM si tu en as un.</li>
       </ol>
       <p>Si quelqu'un décide avec toi, invite-le à l'appel.</p>
+
+      <h2>Comment l'appel va se passer</h2>
       <div class="loom-lecteur">
-        <VslPlayer src={LOOM_SRC} duree="1 min 49" accroche="Avant notre appel" titreHtml="Comment l'appel <em>va se passer</em>" titreAria="Comment l'appel va se passer" suivi={false} compact />
+        <VslPlayer src={LOOM_SRC} duree="1 min 49" accroche="En 2 minutes" titreHtml="Comment l'appel <em>va se passer</em>" titreAria="Comment l'appel va se passer" suivi={false} compact />
       </div>
 
       <h2>Ce que tu vas recevoir</h2>
@@ -77,6 +89,9 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
   .ok svg { width: 26px; height: 26px; }
   h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem; }
   h2 { font-size: 1.2rem; margin: 2rem 0 .8rem; }
+  .annuler { margin: 1.4rem 0 .4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
+  .annuler p { margin: 0 0 .6rem; color: #eceee7; }
+  .annuler-lien { color: var(--lime); font-weight: 600; }
   .lead { font-size: 1.08rem; line-height: 1.6; color: #eceee7; }
   p, li { line-height: 1.6; color: #c9cbc3; }
   .prep { margin: 1.2rem 0; padding-left: 1.3rem; display: grid; gap: .6rem; }
