@@ -38,6 +38,7 @@ const pixelInit = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n
   /* Version grande, landing pub seulement (2026-12-15) : fenêtre au centre, fond assombri, deux boutons de même
      taille. La petite barre était ignorée par 98 % des visiteurs (0 « oui » sur 113). Refuser reste aussi facile
      qu'accepter et la page est la même dans les deux cas. */
+  .consentement[hidden],.consentement.grand[hidden]{display:none!important}
   .consentement.grand{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(92vw,440px);max-width:none;display:block;padding:24px 22px 20px;border-radius:18px;font-size:16px;line-height:1.5;box-shadow:0 0 0 100vmax rgba(0,0,0,.62),0 20px 60px rgba(0,0,0,.5)}
   .consentement.grand .titre{display:block;font:700 21px/1.25 Syne,Inter,system-ui,sans-serif;color:#fff;margin:0 0 10px}
   .consentement.grand p{margin:0 0 18px;flex:none}
