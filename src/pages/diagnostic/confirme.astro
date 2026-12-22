@@ -71,11 +71,7 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
       </ol>
       <p>Si quelqu'un décide avec toi, invite-le à l'appel.</p>
 
-      <div class="annuler">
-        <p><strong>Ça ne s'applique pas à toi ?</strong> Si tu trouves que ce n'est pas pour ton entreprise, aucun malaise : annule ton appel en un clic.</p>
-        <a class="annuler-lien" data-annuler href="mailto:s.fournier@fournia.net?subject=Annuler%20mon%20diagnostic">Annuler mon appel</a>
-        <p class="petit">Un empêchement ? Change l'heure avec le lien de ton courriel de confirmation.</p>
-      </div>
+      <p class="annuler">Si ce n'est pas pour toi : <a data-annuler href="mailto:s.fournier@fournia.net?subject=Annuler%20mon%20diagnostic">annuler mon appel</a>.</p>
 
       <h2>Qui tu vas rencontrer</h2>
       <div class="qui">
@@ -124,10 +120,8 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
   .ok svg { width: 26px; height: 26px; }
   h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem; }
   h2 { font-size: 1.2rem; margin: 2rem 0 .8rem; }
-  .annuler { margin: 1.4rem 0 .4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
-  .annuler p { margin: 0 0 .6rem; color: #eceee7; }
-  .annuler-lien { display: inline-block; padding: .55rem 1rem; border-radius: 100px; border: 1px solid rgba(183,217,76,.5); color: var(--lime); font-weight: 600; text-decoration: none; }
-  .annuler .petit { margin: .8rem 0 0; font-size: .9rem; color: #a9aba3; }
+  .annuler { margin: 1.6rem 0 .4rem; color: #a9aba3; }
+  .annuler a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .etapes { padding-left: 1.3rem; display: grid; gap: .6rem; }
   .etapes strong { color: #fff; }
   .lead { font-size: 1.08rem; line-height: 1.6; color: #eceee7; }
