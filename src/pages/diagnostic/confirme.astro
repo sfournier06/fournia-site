@@ -15,18 +15,52 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
 ---
 <Base title="Diagnostic réservé | FournIA" description="Ton diagnostic est réservé. Voici comment te préparer pour l'appel." canonical="https://fournia.net/diagnostic/confirme/" minimal>
   <meta slot="head" name="robots" content="noindex, nofollow" />
+  <script is:inline slot="head">
+    // 2026-12-21 : la plateforme ajoute l'identifiant du rendez-vous à l'adresse (?rdv=..., champ dynamique de la
+    // redirection). On le garde pour le bouton « Annuler mon appel », puis on nettoie l'adresse AVANT tout script de
+    // mesure : le lien d'annulation ne doit jamais partir chez Meta ou Google avec l'adresse de la page.
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var rdv = q.get('rdv') || '';
+        // Plan B : le lien d'annulation complet (?annuler=...), dont on ne garde que l'identifiant, et seulement
+        // s'il vient de la plateforme de réservation.
+        if (!/^[A-Za-z0-9]{10,40}$/.test(rdv) && q.get('annuler')) {
+          try {
+            var u = new URL(q.get('annuler'));
+            if (/(^|\.)(fournia\.net|leadconnectorhq\.com|msgsndr\.com)$/.test(u.hostname)) rdv = u.searchParams.get('event_id') || '';
+          } catch (e) {}
+        }
+        if (/^[A-Za-z0-9]{10,40}$/.test(rdv)) sessionStorage.setItem('fournia-rdv', rdv);
+        if (q.has('rdv') || q.has('annuler')) {
+          q.delete('rdv'); q.delete('annuler');
+          var r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '') + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <main class="confirme">
     <div class="carte">
       <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h1>C'est réservé. On se parle bientôt.</h1>
-      <p class="lead">Avant notre appel, regarde cette vidéo : ce que FournIA fait, pour qui, et comment ça marche.</p>
+      <p class="lead">Regarde comment l'appel va se passer. Ça prend 2 minutes.</p>
       <div class="loom-lecteur">
-        <VslPlayer accroche="Avant notre appel" suivi={false} />
+        <VslPlayer src={LOOM_SRC} duree="1 min 49" accroche="En 2 minutes" titreHtml="Comment l'appel <em>va se passer</em>" titreAria="Comment l'appel va se passer" suivi={false} />
       </div>
-      <div class="annuler">
-        <p><strong>Ça ne s'applique pas à toi ?</strong> Si, après la vidéo, tu trouves que ce n'est pas pour ton entreprise, aucun malaise : écris-moi un mot et j'annule l'appel.</p>
-        <a class="annuler-lien" href="mailto:s.fournier@fournia.net?subject=Annuler%20mon%20diagnostic">Annuler mon appel</a>
-      </div>
+
+      <h2>Ce que tu vas recevoir</h2>
+      <p>Dans les 48 heures après l'appel, ton diagnostic écrit : tes 3 fuites, chiffrées en heures par mois, la solution pour chacune, ce que tu peux faire toi-même, et l'ordre pour les boucher. Il ressemble à ça :</p>
+      <figure class="apercu">
+        <img src="/preuves/extrait-diagnostic-sombre.webp" alt="Extrait d'un diagnostic écrit FournIA (exemple pour une entreprise fictive)" width="842" height="963" loading="lazy" decoding="async" />
+        <span class="badge">Exemple · données fictives</span>
+      </figure>
+
+      <h2>Les étapes après l'appel</h2>
+      <ol class="etapes">
+        <li><strong>Dans les 48 heures</strong>, tu reçois ton diagnostic écrit. Il est à toi, même si on ne travaille jamais ensemble.</li>
+        <li><strong>Le courriel qui l'accompagne</strong> te propose une courte rencontre pour regarder ensemble la première étape de ton plan. Tu acceptes si tu veux.</li>
+        <li><strong>Si tu veux aller plus loin</strong>, je te présente l'accompagnement, ou le seul système qui bouche ta plus grosse fuite, dans cette rencontre. Sinon, ton plan reste à toi.</li>
+      </ol>
 
       <h2>Prépare trois choses</h2>
       <p>Pour qu'on profite au maximum de nos 30 minutes. Pas besoin de chiffres exacts : on va les estimer ensemble.</p>
@@ -37,29 +71,23 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
       </ol>
       <p>Si quelqu'un décide avec toi, invite-le à l'appel.</p>
 
-      <h2>Comment l'appel va se passer</h2>
-      <div class="loom-lecteur">
-        <VslPlayer src={LOOM_SRC} duree="1 min 49" accroche="En 2 minutes" titreHtml="Comment l'appel <em>va se passer</em>" titreAria="Comment l'appel va se passer" suivi={false} compact />
+      <div class="annuler">
+        <p><strong>Ça ne s'applique pas à toi ?</strong> Si tu trouves que ce n'est pas pour ton entreprise, aucun malaise : annule ton appel en un clic.</p>
+        <a class="annuler-lien" data-annuler href="mailto:s.fournier@fournia.net?subject=Annuler%20mon%20diagnostic">Annuler mon appel</a>
+        <p class="petit">Un empêchement ? Change l'heure avec le lien de ton courriel de confirmation.</p>
       </div>
-
-      <h2>Ce que tu vas recevoir</h2>
-      <p>Dans les 48 heures après l'appel, ton diagnostic écrit : tes 3 fuites, chiffrées en heures par mois, la solution pour chacune, ce que tu peux faire toi-même, et l'ordre pour les boucher. Il ressemble à ça :</p>
-      <figure class="apercu">
-        <img src="/preuves/extrait-diagnostic-sombre.webp" alt="Extrait d'un diagnostic écrit FournIA (exemple pour une entreprise fictive)" width="842" height="963" loading="lazy" decoding="async" />
-        <span class="badge">Exemple · données fictives</span>
-      </figure>
 
       <h2>Qui tu vas rencontrer</h2>
       <div class="qui">
         <img src={PHOTO_SIMON} alt="Simon Fournier, fondateur de FournIA" width="96" height="120" loading="lazy" decoding="async" />
         <p>Simon Fournier. J'ai lancé FournIA à Blainville en avril 2026. Je prends personnellement part à chaque dossier, et je suis ton interlocuteur du début à la fin.</p>
       </div>
-      <h2>Ce qui se passe ensuite</h2>
-      <ul class="suite">
-        <li>Pendant l'appel, c'est surtout toi qui parles : on cherche ensemble les trois endroits où ton temps s'échappe.</li>
-        <li>Dans les 48 heures, tu reçois ton diagnostic écrit. Il est à toi, même si on ne travaille jamais ensemble.</li>
-        <li>Un empêchement ? Change l'heure avec le lien de ton courriel de confirmation.</li>
-      </ul>
+
+      <h2>Tu n'as pas vu la vidéo de FournIA ?</h2>
+      <p>Ce que FournIA fait, pour qui, et comment ça marche.</p>
+      <div class="loom-lecteur">
+        <VslPlayer accroche="Avant notre appel" suivi={false} compact />
+      </div>
     </div>
   </main>
 
@@ -78,6 +106,13 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
       (window as any).fourniaCompte?.('reservation');
       // Meta : événement standard Schedule (rendez-vous réservé). Même verrou de session que ci-dessus.
       (window as any).fourniaMeta?.('Schedule', { content_name: 'diagnostic' }, true); };
+    // Bouton « Annuler mon appel » : ouvre directement l'annulation de CE rendez-vous sur la plateforme.
+    // Sans identifiant (vieille redirection, lien partagé), il garde le courriel comme plan B.
+    try {
+      const rdv = sessionStorage.getItem('fournia-rdv') || '';
+      const lien = document.querySelector<HTMLAnchorElement>('[data-annuler]');
+      if (lien && /^[A-Za-z0-9]{10,40}$/.test(rdv)) lien.href = 'https://liens.fournia.net/widget/cancel-booking?event_id=' + rdv;
+    } catch (e) {}
     if (document.readyState === 'complete') setTimeout(envoyer, 300); else window.addEventListener('load', () => setTimeout(envoyer, 300));
   </script>
 </Base>
@@ -91,7 +126,10 @@ const LOOM_SRC = '/videos/loom-avant-appel.mp4';
   h2 { font-size: 1.2rem; margin: 2rem 0 .8rem; }
   .annuler { margin: 1.4rem 0 .4rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); }
   .annuler p { margin: 0 0 .6rem; color: #eceee7; }
-  .annuler-lien { color: var(--lime); font-weight: 600; }
+  .annuler-lien { display: inline-block; padding: .55rem 1rem; border-radius: 100px; border: 1px solid rgba(183,217,76,.5); color: var(--lime); font-weight: 600; text-decoration: none; }
+  .annuler .petit { margin: .8rem 0 0; font-size: .9rem; color: #a9aba3; }
+  .etapes { padding-left: 1.3rem; display: grid; gap: .6rem; }
+  .etapes strong { color: #fff; }
   .lead { font-size: 1.08rem; line-height: 1.6; color: #eceee7; }
   p, li { line-height: 1.6; color: #c9cbc3; }
   .prep { margin: 1.2rem 0; padding-left: 1.3rem; display: grid; gap: .6rem; }
