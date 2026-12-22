@@ -159,6 +159,22 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
 ---
 <Base title="Accompagnement complet en automatisation | FournIA" description="On sort les tâches répétitives de ta semaine, un chantier à la fois, dans tes outils actuels. Diagnostic gratuit de 30 minutes." canonical="https://fournia.net/accompagnement-complet/" minimal>
   <meta slot="head" name="robots" content="noindex, nofollow" />
+  <script is:inline slot="head">
+    // 2026-12-21 : la page s'ouvrait plus bas dans le navigateur de Facebook/Instagram (il reprend la position de la
+    // visite précédente). Sans ancre dans l'adresse, on ouvre toujours en haut : le titre, le bouton et la vidéo.
+    // Si la personne défile avant la fin du chargement, on ne la ramène pas.
+    (function () {
+      if (location.hash) return;
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+      var bouge = false, marquer = function () { bouge = true; };
+      ['touchstart', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, marquer, { once: true, passive: true }); });
+      var haut = function () { if (!bouge && window.scrollY > 0) window.scrollTo(0, 0); };
+      haut();
+      addEventListener('DOMContentLoaded', haut);
+      addEventListener('load', function () { haut(); setTimeout(haut, 250); });
+      addEventListener('pageshow', function (e) { if (e.persisted) haut(); });
+    })();
+  </script>
   <link slot="head" rel="preload" href="/images/simon-fournier-flou.webp" as="image" fetchpriority="high" />
   <link slot="head" rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
   {VSL_PRET && (
