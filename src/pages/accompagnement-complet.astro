@@ -160,19 +160,32 @@ const croix = '<svg class="croix" viewBox="0 0 20 20" aria-hidden="true"><path d
 <Base title="Accompagnement complet en automatisation | FournIA" description="On sort les tâches répétitives de ta semaine, un chantier à la fois, dans tes outils actuels. Diagnostic gratuit de 30 minutes." canonical="https://fournia.net/accompagnement-complet/" minimal>
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <script is:inline slot="head">
-    // 2026-12-21 : la page s'ouvrait plus bas dans le navigateur de Facebook/Instagram (il reprend la position de la
-    // visite précédente). Sans ancre dans l'adresse, on ouvre toujours en haut : le titre, le bouton et la vidéo.
-    // Si la personne défile avant la fin du chargement, on ne la ramène pas.
+    // 2026-12-21 : dans le navigateur de Facebook/Instagram, la page s'ouvrait plus bas (jusqu'à « Ton diagnostic,
+    // à partir d'un clic ») : il reprend la position de la visite précédente, parfois APRÈS le chargement.
+    // Règle : à l'ouverture, on est toujours sur le titre. Pendant les 3 premières secondes, tout défilement qui ne
+    // vient pas d'un doigt, d'une souris ou du clavier est annulé, instantanément (le site a un défilement « doux »
+    // qui rendait l'ancien retour en haut interruptible). Une ancre (#) dans l'adresse d'arrivée est ignorée.
     (function () {
-      if (location.hash) return;
       try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-      var bouge = false, marquer = function () { bouge = true; };
-      ['touchstart', 'wheel', 'keydown'].forEach(function (t) { addEventListener(t, marquer, { once: true, passive: true }); });
-      var haut = function () { if (!bouge && window.scrollY > 0) window.scrollTo(0, 0); };
+      try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      var bouge = false, fin = Date.now() + 3000;
+      var marquer = function () { bouge = true; };
+      ['touchstart', 'touchmove', 'wheel', 'keydown', 'mousedown', 'pointerdown'].forEach(function (t) { addEventListener(t, marquer, { passive: true, capture: true }); });
+      var haut = function () {
+        if (bouge || Date.now() > fin) return;
+        if (window.scrollY > 0 || document.documentElement.scrollTop > 0) {
+          var h = document.documentElement, avant = h.style.scrollBehavior;
+          h.style.scrollBehavior = 'auto';
+          window.scrollTo(0, 0);
+          h.style.scrollBehavior = avant;
+        }
+      };
       haut();
+      addEventListener('scroll', haut, { passive: true });
       addEventListener('DOMContentLoaded', haut);
-      addEventListener('load', function () { haut(); setTimeout(haut, 250); });
-      addEventListener('pageshow', function (e) { if (e.persisted) haut(); });
+      addEventListener('load', function () { fin = Math.max(fin, Date.now() + 1500); haut(); });
+      addEventListener('pageshow', function (e) { if (e.persisted) { bouge = false; fin = Date.now() + 1500; haut(); } });
+      var t = setInterval(function () { haut(); if (bouge || Date.now() > fin) clearInterval(t); }, 100);
     })();
   </script>
   <link slot="head" rel="preload" href="/images/simon-fournier-flou.webp" as="image" fetchpriority="high" />
